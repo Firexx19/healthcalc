@@ -1,101 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css">
-    <title>Egészségkalkulátor</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egészségkalkulátor</title>
+  <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
+  <header>
+    <h1>Egészségkalkulátor</h1>
+    <nav>
+      <a href="#bmi">BMI kalkulátor</a>
+      <a href="#bmr">BMR kalkulátor</a>
+      <a href="#tdee">TDEE kalkulátor</a>
+    </nav>
+  </header>
 
-    <header>
-        <h1>Egészségkalkulátor</h1>
-        <nav>
-            <a href="#bmi">BMI kalkulátor</a>
-            <a href="#bmr">BMR kalkulátor</a>
-            <a href="#tdee">TDEE kalkulátor</a>
-        </nav>
-    </header>
+  <main>
+    <section id="bmi" class="calc-section">
+      <div class="card calc-card">
+        <h2>BMI kalkulátor</h2>
+        <div class="form-group">
+          <label for="bmi-height">Magasság (cm):</label>
+          <input type="number" id="bmi-height" min="50" max="260" placeholder="">
+        </div>
+        <div class="form-group">
+          <label for="bmi-weight">Testsúly (kg):</label>
+          <input type="number" id="bmi-weight" min="20" max="350" placeholder="">
+        </div>
+        <button type="button" id="bmi-btn" class="btn">BMI számítása</button>
+      </div>
 
-    <main>
+      <div id="bmi-result" class="card result-card">
+        <p class="placeholder-text">Tudod mennyi a BMI indexed?</p>
+      </div>
+    </section>
 
-        <section id="bmi">
-            <div class="bmiDiv">
-                <h2>BMI kalkulátor</h2>
-                <form id="bmi-form" onsubmit="handleBMI(event)">
-                    <label>Magasság (cm):
-                        <input class="input" type="number" id="bmi-height" required min="1">
-                    </label>
-                    <label>Testsúly (kg):
-                        <input class="input" type="number" id="bmi-weight" required min="1">
-                    </label>
-                    <button type="submit">BMI számítása</button>
-                </form>
-            </div>
-            <div id="bmi-result" class="result"></div>
-        </section>
+    <hr class="section-divider">
 
-        <hr>
+    <section id="bmr" class="calc-section">
+      <div class="card calc-card">
+        <h2>BMR kalkulátor</h2>
+        <div class="form-group">
+          <label for="bmr-weight">Testsúly (kg):</label>
+          <input type="number" id="bmr-weight" min="20" max="350" placeholder="">
+        </div>
+        <div class="form-group">
+          <label for="bmr-height">Magasság (cm):</label>
+          <input type="number" id="bmr-height" min="50" max="260" placeholder="">
+        </div>
+        <div class="form-group">
+          <label for="bmr-age">Életkor:</label>
+          <input type="number" id="bmr-age" min="10" max="120" placeholder="">
+        </div>
+        <div class="form-group">
+          <span class="radio-title">Nem:</span>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="male" checked> Férfi</label>
+            <label><input type="radio" name="gender" value="female"> Nő</label>
+          </div>
+        </div>
+        <button type="button" id="bmr-btn" class="btn">BMR számítása</button>
+      </div>
 
-        <section id="bmr">
-            <div class="bmrDiv">
-                <h2>BMR kalkulátor</h2>
-                <form id="bmr-form" onsubmit="handleBMR(event)">
-                    <label>Testsúly (kg):
-                        <input class="input" type="number" id="bmr-weight" required min="1">
-                    </label>
-                    <label>Magasság (cm):
-                        <input class="input" type="number" id="bmr-height" required min="1">
-                    </label>
-                    <label>Életkor:
-                        <input class="input" type="number" id="bmr-age" required min="1">
-                    </label>
-                    <div>
-                        <label class="nem">Nem:
-                            <div>
-                                <input type="radio" name="gender" value="M" checked>
-                                Férfi
-                                <input type="radio" name="gender" value="F">
-                                Nő
-                            </div>
-                        </label>
-                    </div>
-                    <button type="submit">BMR számítása</button>
-                </form>
-            </div>
-            <div id="bmr-result" class="result"></div>
-        </section>
+      <div id="bmr-result" class="card result-card">
+        <p class="placeholder-text">Tudod hány kcal van szükséged az alap anyagcseréhez?</p>
+      </div>
+    </section>
 
-        <hr>
-        
-        <section id="tdee">
-            <div class="tdeeDiv">
-                <h2>TDEE kalkulátor</h2>
-                <form id="tdee-form" onsubmit="handleTDEE(event)">
-                    <label>BMR (kcal):
-                        <input class="input" type="number" id="tdee-bmr" required min="1">
-                    </label>
-                    <label>Aktivitási szint:
-                        <select id="activity" required>
-                            <option value="">Válassz aktivitási szintet!</option>
-                        </select>
-                    </label>
-                    <button type="submit">TDEE számítása</button>
-                </form>
-            </div>
-            <div id="tdee-result" class="result"></div>
-        </section>
+    <hr class="section-divider">
 
-        <hr>
+    <section id="tdee" class="calc-section">
+      <div class="card calc-card">
+        <h2>TDEE kalkulátor</h2>
+        <div class="form-group">
+          <label for="tdee-bmr">BMR (kcal):</label>
+          <input type="number" id="tdee-bmr" min="500" max="6000" placeholder="">
+        </div>
+        <div class="form-group inline-group">
+          <label for="tdee-activity">Aktivitási szint:</label>
+          <select id="tdee-activity">
+            <option value="">Válassz aktivitási szintet!</option>
+            <option value="1.2">Ülő életmód</option>
+            <option value="1.375">Enyhén aktív</option>
+            <option value="1.55">Közepesen aktív</option>
+            <option value="1.725">Nagyon aktív</option>
+            <option value="1.9">Extra aktív</option>
+          </select>
+        </div>
+        <button type="button" id="tdee-btn" class="btn">TDEE számítása</button>
+      </div>
 
-    </main>
+      <div id="tdee-result" class="card result-card">
+        <p class="placeholder-text">Ismered az energiaszükségleted?</p>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-        <p>Egészségkalkulátor – 2026</p>
-    </footer>
+  <footer>
+    <p>Egészségkalkulátor – 2026</p>
+  </footer>
 
-    <script type="module" src="/src/main.js"></script>
-
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

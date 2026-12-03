@@ -1,81 +1,76 @@
-export const bmiRules = [
-  {
-    id:1,
-    image:"img1.jpg",
-    min: 0,
-    max: 18.5,
-    category: "Alultáplált",
-    message: "Fontos, hogy növeld a tápanyagbevitelt."
-  },
-  {
-    id:2,
-    image:"img2.jpg",
-    min: 18.5,
-    max: 24.9,
-    category: "Normál testsúly",
-    message: "Egészséges testtömeg."
-  },
-  {
-    id:3,
-    image:"img3.jpg",
-    min: 25,
-    max: 29.9,
-    category: "Túlsúlyos",
-    message: "Fontos odafigyelni az életmódra."
-  },
-  {
-    id:4,
-    image:"img4.jpg",
-    min: 30,
-    max: 34.9,
-    category: "Elhízás I. fokozat",
-    message: "Javasolt életmódváltás."
-  },
-  {
-    id:5,
-    image:"img5.jpg",
-    min: 35,
-    max: 39.9,
-    category: "Elhízás II. fokozat",
-    message: "Orvosi segítség ajánlott."
-  },
-  {
-    id:6,
-    image:"img6.jpg",
-    min: 40,
-    max: Infinity,
-    category: "Elhízás III. fokozat",
-    message: "Súlyos egészségügyi kockázat."
+export function validatePositiveNumbers(values) {
+  return values.every((val) => typeof val === 'number' && !Number.isNaN(val) && val > 0);
+}
+
+export function getBMICategory(bmi) {
+  if (bmi < 16) {
+    return {
+      label: 'Súlyos soványság',
+      range: '< 16',
+      description: 'Kifejezetten alacsony testtömeg.',
+      image: './src/assets/severe_thinness.jpg',
+      color: '#d9381e',
+    };
   }
-];
-
-export const tdeeRules = [
-  {
-  id:1,
-  activity:"Ülő életmód",
-  factor: 1.2
-  },
-  {
-  id:2,
-  activity:"Enyhén aktív",
-  factor: 1.375
-  },
-  {
-  id:3,
-  activity:"Közepesen aktív",
-  factor: 1.55
-  },
-  {
-  id:4,
-  activity:"Nagyon aktív",
-  factor: 1.725
-  },
-  {
-  id:5,
-  activity:"Extrém aktív",
-  factor: 1.9
+  if (bmi < 17) {
+    return {
+      label: 'Mérsékelt soványság',
+      range: '16 - 17',
+      description: 'Mérsékelten alacsony testtömeg.',
+      image: './src/assets/img1.jpg',
+      color: '#e65c00',
+    };
   }
-
-
-
-]
+  if (bmi < 18.5) {
+    return {
+      label: 'Enyhe soványság',
+      range: '17 - 18.5',
+      description: 'Enyhén alacsony testtömeg.',
+      image: './src/assets/img1.jpg',
+      color: '#e68a00',
+    };
+  }
+  if (bmi < 25) {
+    return {
+      label: 'Normál testsúly',
+      range: '18.5 - 25',
+      description: 'Egészséges testtömeg.',
+      image: './src/assets/img2.jpg',
+      color: '#0099cc',
+    };
+  }
+  if (bmi < 30) {
+    return {
+      label: 'Túlsúly',
+      range: '25 - 30',
+      description: 'Mérsékelten emelkedett testtömeg.',
+      image: './src/assets/img3.jpg',
+      color: '#00a86b',
+    };
+  }
+  if (bmi < 35) {
+    return {
+      label: 'Elhízás (I. fokozat)',
+      range: '30 - 35',
+      description: 'I. fokozatú elhízás.',
+      image: './src/assets/img4.jpg',
+      color: '#e68a00',
+    };
+  }
+  if (bmi < 40) {
+    return {
+      label: 'Elhízás (II. fokozat)',
+      range: '35 - 40',
+      description: 'II. fokozatú elhízás.',
+      image: './src/assets/img5.jpg',
+      color: '#e65c00',
+    };
+  }
+  return {
+    label: 'Elhízás (III. fokozat)',
+    range: '> 40',
+    description: 'Súlyos (III. fokozatú) elhízás.',
+    image: './src/assets/img6.jpg',
+    color: '#d9381e',
+  };
+}
